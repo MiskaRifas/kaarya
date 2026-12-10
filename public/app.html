@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kaarya</title>
+<link rel="stylesheet" href="/css/style.css"></head><body>
+<header id="hdr"></header>
+<main>
+
+<!-- PAGE 1: UPLOAD -->
+<section id="s-upload">
+  <h1 id="t-title"></h1>
+  <div class="card">
+    <input type="file" id="file" accept="image/jpeg,image/png" class="hide">
+    <div class="row"><button class="p" id="pick"></button><button id="sample"></button></div>
+    <p class="warn" id="t-pdf"></p>
+    <div id="editor" class="hide">
+      <p class="note" id="t-blur"></p>
+      <canvas id="cv"></canvas>
+      <div class="row"><button id="undo"></button></div>
+    </div>
+    <p class="bad hide" id="err"></p>
+    <button class="p hide" id="go"></button>
+  </div>
+  <p class="note" id="t-priv"></p>
+</section>
+
+<!-- PAGE 2: PROCESSING -->
+<section id="s-proc" class="hide">
+  <div class="card"><h2 id="t-proc"></h2><div id="steps"></div>
+  <p id="elapsed" class="note"></p><button id="cancel"></button></div>
+</section>
+
+<!-- PAGE 3: EXPLANATION -->
+<section id="s-exp" class="hide">
+  <div class="row"><button id="listen" class="p"></button><button id="again"></button></div>
+  <div class="card"><h2 id="x-title"></h2><p id="x-sum"></p></div>
+  <div class="card"><h3 id="x-stepsH"></h3><ol id="x-steps"></ol></div>
+  <div class="card"><h3 id="x-docsH"></h3><div id="x-docs"></div></div>
+  <div id="x-flags"></div>
+  <div class="card"><h3 id="x-whereH"></h3><div id="x-where"></div></div>
+  <p class="warn" id="x-disc"></p>
+</section>
+</main>
+<script src="/js/i18n.js"></script>
+<script src="/js/common.js"></script>
+<script src="/js/app.js"></script></body></html>

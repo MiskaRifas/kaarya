@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Settings | Kaarya</title><link rel="stylesheet" href="/css/style.css"></head><body><header id="hdr"></header><main><div id="out"></div></main><script src="/js/i18n.js"></script><script src="/js/common.js"></script><script>const ST={en:{h:"Accessibility & language",size:"Text size",o:["Normal","Large","Extra large"],hc:"High contrast",sp:"Voice speed",so:["Slow","Normal","Fast"],ok:"Saved automatically on this device."},
+si:{h:"ප්‍රවේශ්‍යතාව සහ භාෂාව",size:"අකුරු ප්‍රමාණය",o:["සාමාන්‍ය","විශාල","අති විශාල"],hc:"ඉහළ වෙනස්කම (contrast)",sp:"කටහඬ වේගය",so:["සෙමින්","සාමාන්‍ය","වේගයෙන්"],ok:"මෙම උපාංගයේ ස්වයංක්‍රීයව සුරැකේ."},
+ta:{h:"அணுகல் & மொழி",size:"எழுத்து அளவு",o:["சாதாரண","பெரிய","மிகப் பெரிய"],hc:"அதிக மாறுபாடு",sp:"குரல் வேகம்",so:["மெதுவாக","சாதாரண","வேகமாக"],ok:"இந்தச் சாதனத்தில் தானாகவே சேமிக்கப்படும்."}};
+const SZ=['normal','large','xl'],RT=[0.7,1,1.3];
+function render(){const l=L(),t=ST[l],p=prefs();document.documentElement.lang=l;drawHeader('settings',render);
+ const seg=(arr,cur,key,vals)=>arr.map((x,i)=>`<button class="${vals[i]===cur?'on':''}" data-k="${key}" data-v="${vals[i]}">${x}</button>`).join('');
+ document.getElementById('out').innerHTML=`<h1>${t.h}</h1>
+ <div class="card"><h3>${t.size}</h3><div class="row seg">${seg(t.o,p.size,'size',SZ)}</div><p>Aa: Bring your original Birth Certificate.</p></div>
+ <div class="card"><label class="doc"><input type="checkbox" id="hc" ${p.contrast?'checked':''}><span>${t.hc}</span></label></div>
+ <div class="card"><h3>${t.sp}</h3><div class="row seg">${seg(t.so,p.rate,'rate',RT)}</div></div><p class="note">${t.ok}</p>`;
+ document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const q=prefs();q[b.dataset.k]=b.dataset.k==='rate'?+b.dataset.v:b.dataset.v;localStorage.setItem('prefs',JSON.stringify(q));applyPrefs();render();});
+ document.getElementById('hc').onchange=e=>{const q=prefs();q.contrast=e.target.checked;localStorage.setItem('prefs',JSON.stringify(q));applyPrefs();};}
+render();</script></body></html>

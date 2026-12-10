@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Find a service | Kaarya</title><link rel="stylesheet" href="/css/style.css"></head><body>
+<header id="hdr"></header>
+<main><h1 id="h"></h1><input type="search" id="q"><div id="out"></div></main>
+<script src="/js/i18n.js"></script><script src="/js/common.js"></script>
+<script>
+const SV={en:{h:"Find a service",ph:"e.g. lost NIC, duplicate",none:"No matching service yet. More are coming."},
+si:{h:"සේවාවක් සොයන්න",ph:"උදා: නැතිවූ හැඳුනුම්පත",none:"ගැළපෙන සේවාවක් තවම නැත. තවත් එකතු වේ."},
+ta:{h:"சேவையைத் தேடு",ph:"எ.கா. தொலைந்த அடையாள அட்டை",none:"பொருந்தும் சேவை இன்னும் இல்லை. மேலும் சேர்க்கப்படும்."}};
+let ALL=[],pick=new URLSearchParams(location.search).get('id');
+function render(){const l=L(),q=document.getElementById('q'),out=document.getElementById('out');
+ document.documentElement.lang=l;drawHeader('services',render);
+ document.getElementById('h').textContent=SV[l].h;q.placeholder=SV[l].ph;
+ const term=q.value.trim().toLowerCase();
+ let hits=ALL.filter(s=>(pick&&!term)?s.id===pick:!term||[...Object.values(s.name),...(s.keywords||[])].some(w=>w.toLowerCase().includes(term)||term.includes(w.toLowerCase())));
+ out.innerHTML=hits.length?hits.map(s=>serviceHTML(s,l)).join(''):`<p class="warn">${SV[l].none}</p>`;
+ bindChecks(out,render);}
+document.getElementById('q').oninput=()=>{pick=null;render();};
+fetch('/api/services').then(r=>r.json()).then(d=>{ALL=d;render();});
+</script></body></html>

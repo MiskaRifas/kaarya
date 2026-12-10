@@ -1,0 +1,298 @@
+[
+ {
+  "id": "drp-duplicate-nic",
+  "name": {
+   "en": "Duplicate / Amend National Identity Card",
+   "si": "හැඳුනුම්පත් ආදේශක / සංශෝධන",
+   "ta": "தேசிய அடையாள அட்டை நகல் / திருத்தம்"
+  },
+  "source": "https://www.drp.gov.lk",
+  "verified": false,
+  "office": {
+   "name": "Thimbirigasyaya Divisional Secretariat",
+   "address": "No. 150, Elvitigala Mawatha, Colombo 08",
+   "hours": null
+  },
+  "fee": {
+   "en": "Fee depends on normal vs one-day service. Confirm at the office or drp.gov.lk.",
+   "si": "ගාස්තුව සාමාන්‍ය හෝ එක්දින සේවාව අනුව වෙනස් වේ. කාර්යාලයෙන් හෝ drp.gov.lk වෙතින් තහවුරු කරගන්න.",
+   "ta": "கட்டணம் சாதாரண அல்லது ஒரு நாள் சேவையைப் பொறுத்தது. அலுவலகத்தில் அல்லது drp.gov.lk தளத்தில் உறுதிப்படுத்தவும்."
+  },
+  "warning": {
+   "en": "Show original documents. Photocopies alone are not accepted.",
+   "si": "මුල් ලේඛන පෙන්විය යුතුය. ඡායාපිටපත් පමණක් පිළිගනු නොලැබේ.",
+   "ta": "அசல் ஆவணங்களைக் காட்ட வேண்டும். நகல்கள் மட்டும் ஏற்கப்படாது."
+  },
+  "steps": [
+   {
+    "en": "Get your Grama Niladhari to certify Form D.R.P.1/7/8.",
+    "si": "ග්‍රාම නිලධාරී ලවා D.R.P.1/7/8 අයදුම්පත සහතික කරගන්න.",
+    "ta": "கிராம சேவகரிடம் D.R.P.1/7/8 படிவத்தில் சான்றொப்பம் பெறுங்கள்."
+   },
+   {
+    "en": "Get your ICAO photo receipt from an approved studio.",
+    "si": "අනුමත ස්ටූඩියෝවකින් ICAO ඡායාරූප රිසිට්පත ලබාගන්න.",
+    "ta": "அங்கீகரிக்கப்பட்ட ஸ்டுடியோவில் ICAO புகைப்பட ரசீது பெறுங்கள்."
+   },
+   {
+    "en": "Submit everything at your Divisional Secretariat.",
+    "si": "සියල්ල ප්‍රාදේශීය ලේකම් කාර්යාලයේ බාර දෙන්න.",
+    "ta": "அனைத்தையும் பிரதேச செயலகத்தில் சமர்ப்பியுங்கள்."
+   }
+  ],
+  "docs": [
+   {
+    "id": "birth",
+    "en": "Original Birth Certificate",
+    "si": "මුල් උප්පැන්න සහතිකය",
+    "ta": "அசல் பிறப்புச் சான்றிதழ்"
+   },
+   {
+    "id": "form",
+    "en": "Grama Niladhari certified Form D.R.P.1/7/8",
+    "si": "ග්‍රාම නිලධාරී සහතික කළ D.R.P.1/7/8 අයදුම්පත",
+    "ta": "கிராம சேவகர் சான்றளித்த D.R.P.1/7/8 விண்ணப்பப் படிவம்"
+   },
+   {
+    "id": "police",
+    "en": "Police report (if lost) or damaged NIC",
+    "si": "පොලිස් පැමිණිලි වාර්තාව (නැතිවූයේ නම්) හෝ හානි වූ හැඳුනුම්පත",
+    "ta": "காவல்துறை புகார் அறிக்கை (தொலைந்திருந்தால்) அல்லது சேதமடைந்த அடையாள அட்டை"
+   },
+   {
+    "id": "addr",
+    "en": "Proof of current address (electricity, water or telecom bill)",
+    "si": "වත්මන් ලිපිනය තහවුරු කිරීම (විදුලි, ජල හෝ දුරකථන බිල්පතක්)",
+    "ta": "தற்போதைய முகவரிச் சான்று (மின்சாரம், நீர் அல்லது தொலைபேசி பில்)"
+   },
+   {
+    "id": "photo",
+    "en": "ICAO-compliant colour photograph studio receipt",
+    "si": "ICAO ප්‍රමිතියෙන් යුත් වර්ණ ඡායාරූප ස්ටූඩියෝ රිසිට්පත",
+    "ta": "ICAO தர வண்ணப் புகைப்பட ஸ்டுடியோ ரசீது"
+   }
+  ],
+  "keywords": [
+   "nic",
+   "identity",
+   "id card",
+   "lost",
+   "duplicate",
+   "damaged",
+   "amend",
+   "address",
+   "replace",
+   "හැඳුනුම්පත",
+   "නැතිවූ",
+   "அடையாள அட்டை",
+   "தொலைந்த"
+  ],
+  "form": {
+   "verified": false,
+   "fields": [
+    {
+     "id": "nic",
+     "label": {
+      "en": "National Identity Card (NIC) number"
+     },
+     "help": {
+      "en": "Enter the NIC number exactly as it appears on your identity card or birth certificate record."
+     },
+     "pattern": "^(\\d{12}|\\d{9}[VvXx])$",
+     "example": "199912345678 or 851234567V",
+     "mistake": {
+      "en": "Do not leave spaces or dashes between the digits."
+     }
+    },
+    {
+     "id": "name",
+     "label": {
+      "en": "Full name (as in Birth Certificate)"
+     },
+     "help": {
+      "en": "Write your full name exactly as it is on your birth certificate."
+     },
+     "pattern": "^.{3,}$",
+     "example": "Nimal Bandara Perera",
+     "mistake": {
+      "en": "Do not use short forms or nicknames."
+     }
+    },
+    {
+     "id": "address",
+     "label": {
+      "en": "Current residential address"
+     },
+     "help": {
+      "en": "Write the address where you live now, as on your utility bill."
+     },
+     "pattern": "^.{5,}$",
+     "example": "No. 42, Temple Road, Borella, Colombo 08",
+     "mistake": {
+      "en": "Include the house number and the town."
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "rgd-birth-copy",
+  "name": {
+   "en": "Certified copy of a birth certificate"
+  },
+  "source": "https://www.rgd.gov.lk",
+  "verified": false,
+  "keywords": [
+   "birth",
+   "certificate",
+   "copy",
+   "උප්පැන්න",
+   "பிறப்பு",
+   "extract"
+  ],
+  "office": {
+   "name": "Divisional Secretariat or Registrar General's Department",
+   "address": null,
+   "hours": null
+  },
+  "fee": {
+   "en": "Fee varies. Confirm the current fee with the office or the official website."
+  },
+  "warning": {
+   "en": "Draft information. Confirm the exact requirements with the office before you go."
+  },
+  "steps": [
+   {
+    "en": "Find out where and when the birth was registered."
+   },
+   {
+    "en": "Apply at the Divisional Secretariat of that area, or request a copy online through the Registrar General's Department e-BMD service."
+   },
+   {
+    "en": "Pay the fee and collect the certified copy."
+   }
+  ],
+  "docs": [
+   {
+    "id": "rgd-birth-copy-0",
+    "en": "Your NIC"
+   },
+   {
+    "id": "rgd-birth-copy-1",
+    "en": "Details of the birth: full name, date and place of birth, parents' names"
+   },
+   {
+    "id": "rgd-birth-copy-2",
+    "en": "An old copy or the certificate number, if you have one"
+   }
+  ]
+ },
+ {
+  "id": "dmt-licence-renewal",
+  "name": {
+   "en": "Driving licence renewal"
+  },
+  "source": "https://www.dmt.gov.lk",
+  "verified": false,
+  "keywords": [
+   "driving",
+   "licence",
+   "license",
+   "renew",
+   "dmt",
+   "රියදුරු",
+   "ஓட்டுநர்"
+  ],
+  "office": {
+   "name": "Department of Motor Traffic (DMT)",
+   "address": null,
+   "hours": null
+  },
+  "fee": {
+   "en": "Fee varies. Confirm the current fee with the office or the official website."
+  },
+  "warning": {
+   "en": "Draft information. Confirm the exact requirements with the office before you go."
+  },
+  "steps": [
+   {
+    "en": "Check your licence class and expiry date."
+   },
+   {
+    "en": "Get a medical certificate if your licence class needs one."
+   },
+   {
+    "en": "Visit the Department of Motor Traffic (DMT) to renew and pay."
+   }
+  ],
+  "docs": [
+   {
+    "id": "dmt-licence-renewal-0",
+    "en": "Your current driving licence"
+   },
+   {
+    "id": "dmt-licence-renewal-1",
+    "en": "Your NIC"
+   },
+   {
+    "id": "dmt-licence-renewal-2",
+    "en": "Medical certificate, if required for your licence class"
+   }
+  ]
+ },
+ {
+  "id": "die-passport",
+  "name": {
+   "en": "Passport application"
+  },
+  "source": "https://www.immigration.gov.lk",
+  "verified": false,
+  "keywords": [
+   "passport",
+   "immigration",
+   "travel",
+   "විදේශ ගමන් බලපත්‍ර",
+   "கடவுச்சீட்டு"
+  ],
+  "office": {
+   "name": "Department of Immigration and Emigration",
+   "address": null,
+   "hours": null
+  },
+  "fee": {
+   "en": "Fee varies. Confirm the current fee with the office or the official website."
+  },
+  "warning": {
+   "en": "Draft information. Confirm the exact requirements with the office before you go."
+  },
+  "steps": [
+   {
+    "en": "Check on immigration.gov.lk how to apply now (online or in person)."
+   },
+   {
+    "en": "Prepare your documents and passport photographs."
+   },
+   {
+    "en": "Submit the application and pay the fee."
+   }
+  ],
+  "docs": [
+   {
+    "id": "die-passport-0",
+    "en": "Your NIC"
+   },
+   {
+    "id": "die-passport-1",
+    "en": "Original Birth Certificate"
+   },
+   {
+    "id": "die-passport-2",
+    "en": "Completed application form"
+   },
+   {
+    "id": "die-passport-3",
+    "en": "Passport photographs that meet the official photo rules"
+   }
+  ]
+ }
+]

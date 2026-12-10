@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Talk | Kaarya</title><link rel="stylesheet" href="/css/style.css"></head><body>
+<header id="hdr"></header>
+<main><h1 id="h"></h1>
+<div class="row"><input class="f" id="q" style="flex:1;min-width:220px"><button class="p" id="ask"></button><button id="mic"></button></div>
+<p id="vs" class="warn hide"></p>
+<div id="ans" class="card"></div><button id="lis" class="hide"></button><p class="note" id="note"></p></main>
+<script src="/js/i18n.js"></script><script src="/js/common.js"></script>
+<script>
+const TK={en:{h:"Talk to Kaarya",ph:"Ask about a government service...",ask:"Ask",rec:"🎤 Speak",stop:"⏹ Stop",listen:"Listen",wait:"Thinking...",fail:"Could not get an answer.",
+ hear:"Listening... tap Stop when you finish.",busy:"Turning your voice into text...",nomic:"Your browser can't record audio here. Please type your question. (Voice needs https or localhost.)",
+ denied:"The microphone is blocked. Allow it in your browser settings, or type your question.",empty:"I couldn't hear anything. Please try again.",tfail:"Could not turn your voice into text. Please type your question.",
+ note:"Answers come only from our service guide. Please confirm with the office."},
+si:{h:"Kaarya සමඟ කතා කරන්න",ph:"රජයේ සේවාවක් ගැන අසන්න...",ask:"අහන්න",rec:"🎤 කතා කරන්න",stop:"⏹ නවත්වන්න",listen:"අසන්න",wait:"සිතමින්...",fail:"පිළිතුරක් ලබාගත නොහැකි විය.",
+ hear:"ඇහුම්කන් දෙමින්... අවසන් වූ පසු නවත්වන්න ඔබන්න.",busy:"ඔබගේ හඬ අකුරු බවට හරවමින්...",nomic:"ඔබගේ බ්‍රවුසරයට මෙහි හඬ පටිගත කළ නොහැක. කරුණාකර ටයිප් කරන්න.",
+ denied:"මයික්‍රෆෝනය අවහිර කර ඇත. බ්‍රවුසර සැකසුම් තුළ ඉඩ දෙන්න, නැතහොත් ටයිප් කරන්න.",empty:"කිසිවක් ඇසුණේ නැත. නැවත උත්සාහ කරන්න.",tfail:"ඔබගේ හඬ අකුරු බවට හැරවීමට නොහැකි විය. කරුණාකර ටයිප් කරන්න.",
+ note:"පිළිතුරු ලැබෙන්නේ අපගේ සේවා මාර්ගෝපදේශයෙන් පමණි. කාර්යාලයෙන් තහවුරු කරගන්න."},
+ta:{h:"Kaarya-உடன் பேசுங்கள்",ph:"அரசு சேவை பற்றிக் கேளுங்கள்...",ask:"கேள்",rec:"🎤 பேசுங்கள்",stop:"⏹ நிறுத்து",listen:"கேளுங்கள்",wait:"யோசிக்கிறது...",fail:"பதிலைப் பெற முடியவில்லை.",
+ hear:"கேட்கிறது... முடிந்ததும் நிறுத்து அழுத்தவும்.",busy:"உங்கள் குரலை எழுத்தாக மாற்றுகிறது...",nomic:"உங்கள் உலாவியால் இங்கே ஆடியோ பதிவு செய்ய முடியாது. தட்டச்சு செய்யுங்கள்.",
+ denied:"மைக்ரோஃபோன் தடுக்கப்பட்டுள்ளது. உலாவி அமைப்புகளில் அனுமதியுங்கள் அல்லது தட்டச்சு செய்யுங்கள்.",empty:"எதுவும் கேட்கவில்லை. மீண்டும் முயற்சிக்கவும்.",tfail:"குரலை எழுத்தாக மாற்ற முடியவில்லை. தட்டச்சு செய்யுங்கள்.",
+ note:"பதில்கள் எங்கள் சேவை வழிகாட்டியிலிருந்து மட்டுமே. அலுவலகத்தில் உறுதிப்படுத்துங்கள்."}};
+const $q=id=>document.getElementById(id);let lastAns='',mst='idle',mr=null,mstream=null,chunks=[],mtimer=null;
+function note(k,cls){const e=$q('vs');if(!k){e.classList.add('hide');return;}e.textContent=TK[L()][k]||k;e.className=cls||'warn';}
+function render(){const l=L(),t=TK[l];document.documentElement.lang=l;drawHeader('talk',render);
+ $q('h').textContent=t.h;$q('q').placeholder=t.ph;$q('ask').textContent=t.ask;$q('lis').textContent=t.listen;$q('note').textContent=t.note;
+ $q('mic').textContent=mst==='rec'?t.stop:t.rec;$q('mic').disabled=mst==='busy';$q('mic').className=mst==='rec'?'p':'';}
+async function go(){const l=L(),t=TK[l],q=$q('q').value.trim();if(!q)return;
+ const o=$q('ans');o.textContent=t.wait;o.className='card';$q('lis').classList.add('hide');
+ try{const r=await fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,lang:l})});
+  const d=await r.json();if(!r.ok)throw new Error(d.detail||'');lastAns=d.answer;o.textContent=d.answer;$q('lis').classList.remove('hide');}
+ catch(e){o.textContent=t.fail+(e.message?'  ['+e.message+']':'');o.className='bad';}}
+$q('ask').onclick=go;$q('q').onkeydown=e=>{if(e.key==='Enter')go();};
+$q('lis').onclick=()=>{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(lastAns);u.lang=VOICE[L()];u.rate=prefs().rate;speechSynthesis.speak(u);};
+
+/* Voice input: record -> convert to 16 kHz WAV in the browser -> Gemini transcribes. Works in any modern browser. */
+function toWav(f,rate){const b=new ArrayBuffer(44+f.length*2),v=new DataView(b),w=(o,s)=>[...s].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));
+ w(0,'RIFF');v.setUint32(4,36+f.length*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,f.length*2,true);
+ for(let i=0;i<f.length;i++){const s=Math.max(-1,Math.min(1,f[i]));v.setInt16(44+i*2,s<0?s*0x8000:s*0x7fff,true);}return b;}
+const toDataURL=blob=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(blob);});
+async function stopped(){
+ mstream.getTracks().forEach(t=>t.stop());clearTimeout(mtimer);mst='busy';render();note('busy','note');
+ try{
+  const buf=await new Blob(chunks,{type:mr.mimeType}).arrayBuffer();
+  const AC=window.AudioContext||window.webkitAudioContext,ac=new AC();
+  const dec=await new Promise((ok,bad)=>ac.decodeAudioData(buf,ok,bad));ac.close();
+  if(dec.duration<0.4){note('empty');mst='idle';render();return;}
+  const off=new OfflineAudioContext(1,Math.ceil(dec.duration*16000),16000),src=off.createBufferSource();
+  src.buffer=dec;src.connect(off.destination);src.start();const pcm=(await off.startRendering()).getChannelData(0);
+  const audio=await toDataURL(new Blob([toWav(pcm,16000)],{type:'audio/wav'}));
+  const r=await fetch('/api/transcribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({audio,lang:L()})});
+  const d=await r.json();if(!r.ok)throw new Error(d.detail||'');
+  if(!d.text){note('empty');}else{note(null);$q('q').value=d.text;mst='idle';render();go();return;}
+ }catch(e){note('tfail');console.warn('voice:',e);}
+ mst='idle';render();}
+$q('mic').onclick=async()=>{
+ if(mst==='rec'){mr.stop();return;}
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||typeof MediaRecorder==='undefined'){note('nomic');return;}
+ try{mstream=await navigator.mediaDevices.getUserMedia({audio:true});}
+ catch(e){note(e.name==='NotFoundError'?'nomic':'denied');return;}
+ chunks=[];mr=new MediaRecorder(mstream);mr.ondataavailable=e=>e.data.size&&chunks.push(e.data);mr.onstop=stopped;mr.start();
+ mst='rec';render();note('hear','note');mtimer=setTimeout(()=>mr.state==='recording'&&mr.stop(),60000);};
+render();
+</script></body></html>

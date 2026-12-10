@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Form helper | Kaarya</title><link rel="stylesheet" href="/css/style.css"></head><body><header id="hdr"></header><main><div id="out"></div></main><script src="/js/i18n.js"></script><script src="/js/common.js"></script><script>const FM={en:{h:"Let's fill in your form together",step:"Step",of:"of",listen:"Listen",prev:"Previous",next:"Next field",review:"Review",print:"Print / save as PDF",invalid:"This doesn't look right. Check the example.",valid:"Looks good",ex:"Example",mis:"Common mistake",save:"Save progress",saved:"Saved on this device",note:"Kaarya helps you prepare the form. It never submits forms to government systems. These are sample fields: check them against the real form.",none:"No form helper for this service yet.",back:"Back to edit",ans:"Your answers"},
+si:{h:"ඔබේ පෝරමය එකට පුරවමු",step:"පියවර",of:"/",listen:"අසන්න",prev:"පෙර",next:"ඊළඟ",review:"සමාලෝචනය",print:"මුද්‍රණය / PDF ලෙස සුරකින්න",invalid:"මෙය නිවැරදි නැත. උදාහරණය බලන්න.",valid:"නිවැරදියි",ex:"උදාහරණය",mis:"සාමාන්‍ය වැරැද්ද",save:"ප්‍රගතිය සුරකින්න",saved:"මෙම උපාංගයේ සුරැකිණි",note:"Kaarya ඔබට පෝරමය සූදානම් කිරීමට උදව් කරයි. රජයේ පද්ධතිවලට කිසිවිටෙක පෝරම ඉදිරිපත් නොකරයි. මේවා නියැදි ක්ෂේත්‍ර: සැබෑ පෝරමය සමඟ පරීක්ෂා කරන්න.",none:"මෙම සේවාවට පෝරම උදව්කරුවෙකු තවම නැත.",back:"සංස්කරණයට ආපසු",ans:"ඔබේ පිළිතුරු"},
+ta:{h:"உங்கள் படிவத்தை சேர்ந்து நிரப்புவோம்",step:"படி",of:"/",listen:"கேளுங்கள்",prev:"முந்தைய",next:"அடுத்த புலம்",review:"மதிப்பாய்வு",print:"அச்சிடு / PDF ஆகச் சேமி",invalid:"இது சரியாகத் தெரியவில்லை. எடுத்துக்காட்டைப் பாருங்கள்.",valid:"சரியாக உள்ளது",ex:"எடுத்துக்காட்டு",mis:"பொதுவான தவறு",save:"முன்னேற்றத்தைச் சேமி",saved:"இந்தச் சாதனத்தில் சேமிக்கப்பட்டது",note:"படிவத்தைத் தயாரிக்க Kaarya உதவுகிறது. அரசு அமைப்புகளுக்கு படிவங்களை ஒருபோதும் சமர்ப்பிக்காது. இவை மாதிரிப் புலங்கள்: உண்மையான படிவத்துடன் சரிபார்க்கவும்.",none:"இந்தச் சேவைக்கு படிவ உதவி இன்னும் இல்லை.",back:"திருத்த திரும்பு",ans:"உங்கள் பதில்கள்"}};
+let SVC=null,idx=0,review=false,ans=JSON.parse(localStorage.getItem('formdraft')||'{}');
+const out=document.getElementById('out');
+function ok(f,v){return !f.pattern||new RegExp(f.pattern).test((v||'').trim());}
+function render(){const l=L(),t=FM[l];document.documentElement.lang=l;drawHeader('app',render);
+ if(!SVC||!SVC.form){out.innerHTML=`<p class="warn">${t.none}</p>`;return;}
+ const F=SVC.form.fields;
+ if(review){out.innerHTML=`<h1>${t.ans}</h1><div class="card">${F.map(f=>`<p><b>${tx(f.label,l)}</b><br>${ans[f.id]||''}</p>`).join('')}</div>
+  <div class="row noprint"><button id="bk">${t.back}</button><button class="p" id="pr">${t.print}</button></div><p class="note">${t.note}</p>`;
+  document.getElementById('bk').onclick=()=>{review=false;render();};document.getElementById('pr').onclick=()=>window.print();return;}
+ const f=F[idx],v=ans[f.id]||'',good=v&&ok(f,v);
+ out.innerHTML=`<h1>${t.h}</h1><p>${t.step} ${idx+1} ${t.of} ${F.length}</p>
+ <div class="card"><h2>${tx(f.label,l)}</h2><p class="note">${tx(f.help,l)}</p>
+ <input class="f" id="in" value="${v.replace(/"/g,'&quot;')}"><p id="vm">${v?(good?'✓ '+t.valid:'⚠ '+t.invalid):''}</p>
+ <small>${t.ex}: ${f.example}</small><p class="warn">${t.mis}: ${tx(f.mistake,l)}</p>
+ <div class="row"><button id="ls">🔊 ${t.listen}</button><button id="sv">${t.save}</button></div></div>
+ <div class="row"><button id="pv" ${idx?'':'disabled'}>${t.prev}</button><button class="p" id="nx">${idx<F.length-1?t.next:t.review}</button></div><p class="note">${t.note}</p>`;
+ const inp=document.getElementById('in');
+ inp.oninput=()=>{ans[f.id]=inp.value;const g=inp.value&&ok(f,inp.value);document.getElementById('vm').textContent=inp.value?(g?'✓ '+t.valid:'⚠ '+t.invalid):'';};
+ document.getElementById('sv').onclick=()=>{localStorage.setItem('formdraft',JSON.stringify(ans));document.getElementById('vm').textContent=t.saved;};
+ document.getElementById('ls').onclick=()=>{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(tx(f.label,l)+'. '+tx(f.help,l));u.lang=VOICE[l];u.rate=prefs().rate;speechSynthesis.speak(u);};
+ document.getElementById('pv').onclick=()=>{idx--;render();};
+ document.getElementById('nx').onclick=()=>{if(!ok(f,inp.value))return;ans[f.id]=inp.value;if(idx<F.length-1)idx++;else review=true;render();};}
+const wanted=new URLSearchParams(location.search).get('id');
+fetch('/api/services').then(r=>r.json()).then(d=>{SVC=d.find(s=>s.id===wanted)||d.find(s=>s.form);render();});</script></body></html>

@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kaarya: government paperwork, made simple</title><link rel="stylesheet" href="/css/style.css"></head><body>
+<header id="hdr"></header>
+<main>
+ <section class="hero"><h1 id="h1"></h1><p id="sub"></p>
+  <div class="row"><a class="btn p" href="/app.html" id="c1"></a><a class="btn" href="/services.html" id="c2"></a></div></section>
+ <h2 id="how"></h2><div class="grid" id="steps"></div>
+ <p class="note" id="priv"></p><p class="warn" id="pilot"></p>
+</main>
+<script src="/js/i18n.js"></script><script src="/js/common.js"></script>
+<script>
+const LAND={
+en:{h1:"Government paperwork, made simple.",sub:"Take a photo of a government letter. Understand what it means, what to bring and where to go, in your own language.",c1:"Understand my document",c2:"Find a service",how:"How it works",
+ s:[["1. Take a photo","Snap your letter. Black out your NIC number on your phone first."],["2. Read or listen","Get a plain explanation in Sinhala, Tamil or English."],["3. Get ready","Tick off the documents to bring and go to the right office."]],
+ priv:"Your photo is blacked out on your phone first, used only to read the letter, and never saved by Kaarya.",pilot:"Pilot: duplicate / amended NIC, Colombo 08. More services coming."},
+si:{h1:"රජයේ ලිපි ලේඛන, සරලව.",sub:"රජයේ ලිපියක ඡායාරූපයක් ගන්න. එහි තේරුම, රැගෙන යා යුතු දේ සහ යා යුතු තැන ඔබේ භාෂාවෙන් දැනගන්න.",c1:"මගේ ලේඛනය තේරුම් ගන්න",c2:"සේවාවක් සොයන්න",how:"ක්‍රියා කරන ආකාරය",
+ s:[["1. ඡායාරූපයක් ගන්න","ලිපියේ ඡායාරූපයක් ගන්න. පළමුව දුරකථනයේම හැඳුනුම්පත් අංකය කළු කරන්න."],["2. කියවන්න හෝ අසන්න","සිංහල, දෙමළ හෝ ඉංග්‍රීසියෙන් සරල පැහැදිලි කිරීමක් ලබාගන්න."],["3. සූදානම් වන්න","රැගෙන යා යුතු ලේඛන ලකුණු කර නිවැරදි කාර්යාලයට යන්න."]],
+ priv:"ඔබගේ ඡායාරූපය මුලින් දුරකථනයේම කළු කරයි, ලිපිය කියවීමට පමණක් භාවිතා කරයි, Kaarya විසින් සුරකින්නේ නැත.",pilot:"පරීක්ෂණ අවධිය: කොළඹ 08 හි හැඳුනුම්පත් ආදේශක / සංශෝධන. තවත් සේවා ඉදිරියේදී."},
+ta:{h1:"அரசு ஆவணங்கள், எளிமையாக.",sub:"அரசு கடிதத்தைப் புகைப்படம் எடுங்கள். அதன் பொருள், கொண்டு செல்ல வேண்டியவை, செல்ல வேண்டிய இடத்தை உங்கள் மொழியில் அறியுங்கள்.",c1:"என் ஆவணத்தைப் புரிந்துகொள்",c2:"சேவையைத் தேடு",how:"எப்படி வேலை செய்கிறது",
+ s:[["1. புகைப்படம் எடுங்கள்","கடிதத்தைப் படம் எடுங்கள். முதலில் தொலைபேசியிலேயே அடையாள அட்டை எண்ணைக் கருப்பாக்குங்கள்."],["2. படியுங்கள் அல்லது கேளுங்கள்","சிங்களம், தமிழ் அல்லது ஆங்கிலத்தில் எளிய விளக்கம் பெறுங்கள்."],["3. தயாராகுங்கள்","கொண்டு செல்ல வேண்டிய ஆவணங்களைக் குறித்து சரியான அலுவலகத்துக்குச் செல்லுங்கள்."]],
+ priv:"உங்கள் புகைப்படம் முதலில் தொலைபேசியிலேயே கருப்பாக்கப்பட்டு, கடிதத்தைப் படிக்க மட்டும் பயன்படும்; Kaarya சேமிக்காது.",pilot:"சோதனை: கொழும்பு 08 இல் அடையாள அட்டை நகல் / திருத்தம். மேலும் சேவைகள் விரைவில்."}};
+function render(){const l=L(),t=LAND[l];document.documentElement.lang=l;drawHeader('home',render);
+ for(const k of ['h1','sub','c1','c2','how','priv','pilot'])document.getElementById(k).textContent=t[k];
+ document.getElementById('steps').innerHTML=t.s.map(x=>`<div class="card"><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('');}
+render();
+</script></body></html>

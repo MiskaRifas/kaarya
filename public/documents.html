@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My documents | Kaarya</title><link rel="stylesheet" href="/css/style.css"></head><body>
+<header id="hdr"></header>
+<main><h1 id="h"></h1><p class="note" id="note"></p><div id="out"></div><button id="clr"></button></main>
+<script src="/js/i18n.js"></script><script src="/js/common.js"></script>
+<script>
+const DC={en:{h:"My documents",empty:"Nothing saved yet. Explain a document to see it here.",open:"Open",del:"Delete",clr:"Clear all",ask:"Delete all saved items on this device?",note:"Saved only on this device. Photos are never saved."},
+si:{h:"මගේ ලේඛන",empty:"තවම කිසිවක් සුරැකී නැත. ලේඛනයක් පැහැදිලි කළ විට මෙහි පෙනේ.",open:"විවෘත කරන්න",del:"මකන්න",clr:"සියල්ල මකන්න",ask:"මෙම උපාංගයේ සුරැකි සියල්ල මකන්නද?",note:"සුරැකෙන්නේ මෙම උපාංගයේ පමණි. ඡායාරූප කිසිවිටෙක සුරකින්නේ නැත."},
+ta:{h:"என் ஆவணங்கள்",empty:"இன்னும் எதுவும் சேமிக்கப்படவில்லை. ஆவணத்தை விளக்கினால் இங்கே தோன்றும்.",open:"திற",del:"நீக்கு",clr:"அனைத்தையும் நீக்கு",ask:"இந்தச் சாதனத்தில் சேமித்த அனைத்தையும் நீக்கவா?",note:"இந்தச் சாதனத்தில் மட்டும் சேமிக்கப்படும். புகைப்படங்கள் சேமிக்கப்படாது."}};
+let ALL=[];const H=()=>JSON.parse(localStorage.getItem('hist')||'[]');
+function render(){const l=L(),t=DC[l],h=H();document.documentElement.lang=l;drawHeader('docs',render);
+ document.getElementById('h').textContent=t.h;document.getElementById('note').textContent=t.note;
+ const c=document.getElementById('clr');c.textContent=t.clr;c.className=h.length?'':'hide';
+ document.getElementById('out').innerHTML=h.length?h.map(x=>{const s=ALL.find(a=>a.id===x.id);if(!s)return'';
+  return`<div class="card item"><div><b>${s.name[l]}</b><br><small>${x.date}</small></div><div class="row"><a class="btn p" href="/services.html?id=${x.id}">${t.open}</a><button data-id="${x.id}">${t.del}</button></div></div>`;}).join(''):`<p class="warn">${t.empty}</p>`;
+ document.querySelectorAll('button[data-id]').forEach(b=>b.onclick=()=>{localStorage.setItem('hist',JSON.stringify(H().filter(x=>x.id!==b.dataset.id)));render();});}
+document.getElementById('clr').onclick=()=>{if(confirm(DC[L()].ask)){localStorage.removeItem('hist');localStorage.removeItem('chk');render();}};
+fetch('/api/services').then(r=>r.json()).then(d=>{ALL=d;render();});
+</script></body></html>
